@@ -11,19 +11,24 @@ fn main() {
 
     println!("Veuillez entrer un nombre.");
 
-    let mut supposition = String::new();
+    loop {
+        let mut supposition = String::new();
 
-    io::stdin()
-        .read_line(&mut supposition)
-        .expect("Échec de la lecture de l'entrée utilisateur");
+        io::stdin()
+            .read_line(&mut supposition)
+            .expect("Échec de la lecture de l'entrée utilisateur");
 
-    let supposition: u8 = supposition.trim().parse().expect("Veuillez entrer un nombre entier.");
+        let supposition: i64 = supposition.trim().parse().expect("Veuillez entrer un nombre entier.");
 
-    println!("Votre nombre : {}", supposition);
+        println!("Votre nombre : {}", supposition);
 
-    match supposition.cmp(&nombre_secret) {
-        Ordering::Less => println!("Trop petit !"),
-        Ordering::Equal => println!("Bravo !"),
-        Ordering::Greater => println!("Trop grand !"),
+        match supposition.cmp(&nombre_secret) {
+            Ordering::Less => println!("Le nombre est plus grand !"),
+            Ordering::Equal => {
+                println!("Bravo !");
+                break;
+            },
+            Ordering::Greater => println!("Le nombre est plus petit !"),
+        }
     }
 }
