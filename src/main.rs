@@ -9,16 +9,19 @@ fn main() {
 
     println!("Le nombre secret est : {}", nombre_secret);
 
-    println!("Veuillez entrer un nombre.");
-
     loop {
+        println!("Veuillez entrer un nombre.");
+        
         let mut supposition = String::new();
 
         io::stdin()
             .read_line(&mut supposition)
             .expect("Échec de la lecture de l'entrée utilisateur");
 
-        let supposition: i64 = supposition.trim().parse().expect("Veuillez entrer un nombre entier.");
+        let supposition: i64 = match supposition.trim().parse() {
+            Ok(entier) => entier,
+            Err(_) => continue,
+        };
 
         println!("Votre nombre : {}", supposition);
 
